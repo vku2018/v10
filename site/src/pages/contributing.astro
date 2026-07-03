@@ -1,0 +1,9 @@
+---
+import defaultMarkdownComponents from '@/components/typography/defaultMarkdownComponents';
+import ContributingMdx, { frontmatter } from '@/content/pages/contributing.mdx';
+import MarkdownLayout from '@/layouts/Markdown.astro';
+---
+
+<MarkdownLayout title={frontmatter.title} description={frontmatter.description}>
+  <ContributingMdx components={{ ...defaultMarkdownComponents }} />
+</MarkdownLayout>

@@ -1,0 +1,131 @@
+---
+title: "Contributing"
+description: "Set up Video.js 10 locally and open focused pull requests."
+---
+
+Video.js is a free and open source project. We welcome bug fixes, documentation improvements, feature ideas, and feedback that helps shape the next generation of the player.
+
+This page summarizes the day-to-day contribution workflow. For the full source of truth, read the repository's [Contributor Guide](https://github.com/videojs/v10/blob/main/CONTRIBUTING.md).
+
+## Get your machine ready
+
+Install the core tools before cloning the repository:
+
+- [Node.js](https://nodejs.org/en/download) 22.19.0 or newer
+- [Git](https://git-scm.com/downloads)
+- [pnpm](https://pnpm.io/installation) 10.17.0 or newer
+- [Volta](https://docs.volta.sh/guide) or [nvm](https://github.com/nvm-sh/nvm) for Node version management
+
+Claude Code is optional, but the repository includes project instructions and skills for AI-assisted development.
+
+## Fork, clone, and install
+
+Fork [videojs/v10](https://github.com/videojs/v10), clone your fork, and add the upstream repository:
+
+```sh
+git clone https://github.com/your-github-username/v10.git
+cd v10
+
+git remote add upstream git@github.com:videojs/v10.git
+git fetch upstream
+git branch --set-upstream-to=upstream/main main
+```
+
+Install workspace dependencies from the repository root:
+
+```sh
+pnpm install
+pnpm build:packages
+```
+
+On Windows, `pnpm install` may warn if file symlinks cannot be created without Developer Mode enabled. The install can continue; the canonical project instruction files still work.
+
+## Develop locally
+
+Most commands run from the workspace root:
+
+```sh
+pnpm dev
+pnpm dev:site
+pnpm dev:packages
+pnpm dev:sandbox
+```
+
+Use `pnpm dev` for the whole workspace, or pick the narrower command when you only need the docs site, library packages, or sandbox playground.
+
+The sandbox in `apps/sandbox/` is useful for manual player testing. Source templates live in `apps/sandbox/templates/`; local scratch files live in `apps/sandbox/src/` and are ignored by git.
+
+## Check your changes
+
+Run the checks that match your change:
+
+```sh
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm check:workspace
+```
+
+For package-specific work, use pnpm filters:
+
+```sh
+pnpm -F core test
+pnpm -F react build
+```
+
+End-to-end tests use Playwright:
+
+```sh
+pnpm test:e2e
+pnpm test:e2e:vite
+```
+
+If you intentionally change visual snapshots, update the baselines, review the image diffs, and include the updated snapshots in your pull request.
+
+## Use AI-assisted project context
+
+The repository includes AI-oriented project context in [CLAUDE.md](https://github.com/videojs/v10/blob/main/CLAUDE.md) and domain skills under [`.claude/skills/`](https://github.com/videojs/v10/tree/main/.claude/skills).
+
+When a change introduces a new convention, update the relevant docs too:
+
+- Code conventions belong in `CLAUDE.md`.
+- Domain-specific workflows belong in the matching skill.
+- User-facing behavior belongs in the site docs.
+
+## Plan larger changes
+
+Small bug fixes and documentation edits do not need design documents. Larger decisions may need one of two formats:
+
+- Design docs in `internal/design/` document decisions you own.
+- RFCs in `rfc/` are for proposals that need broader buy-in.
+
+Use an RFC when a change affects multiple areas, changes shared API surface, or would be hard to reverse.
+
+## Open a pull request
+
+Before starting work, search the [issue tracker](https://github.com/videojs/v10/issues) for related discussion. If an unclaimed issue already exists, comment there before you begin. If no issue exists, open one first so maintainers have context.
+
+Keep your branch based on the latest upstream `main`:
+
+```sh
+git fetch upstream
+git checkout main
+git pull upstream main
+git checkout -b docs/my-focused-change
+```
+
+Use focused commits and conventional commit messages, such as `fix(core): handle missing duration` or `docs(site): explain sandbox testing`.
+
+When your change is ready, push to your fork and open a pull request:
+
+```sh
+git push --set-upstream origin docs/my-focused-change
+```
+
+In the pull request description, explain what changed, why it changed, what you tested, and which issue or discussion it relates to.
+
+By submitting a pull request, you agree that your contribution is provided under the [Apache 2.0 License](https://github.com/videojs/v10/blob/main/LICENSE) and may be included in future releases. No contributor license agreement is required, but contributions follow the repository's [Developer's Certificate of Origin](https://github.com/videojs/v10/blob/main/CONTRIBUTING.md#developers-certificate-of-origin-11).
+
+## Get help
+
+For support, project discussion, or early design feedback, use the channels on the [Support page](/support), [GitHub Discussions](https://github.com/videojs/v10/discussions), or the Video.js Discord.

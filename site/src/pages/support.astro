@@ -14,7 +14,7 @@ const tiles = [
   {
     title: 'Contribute',
     body: "We're excited to help you!",
-    cta: { label: 'Check out the docs.', href: `${GITHUB_REPO_URL}blob/main/CONTRIBUTING.md` },
+    cta: { label: 'Read the guide', href: '/contributing' },
   },
   {
     title: 'Offer a Bounty',
@@ -74,8 +74,8 @@ const tiles = [
             {"href" in tile.cta ? (
               <a
                 href={tile.cta.href}
-                target="_blank"
-                rel="noopener"
+                target={tile.cta.href.startsWith("http") ? "_blank" : undefined}
+                rel={tile.cta.href.startsWith("http") ? "noopener" : undefined}
                 class="mt-5 inline-flex items-center gap-1 self-end rounded-xs border border-manila-75 bg-manila-50 px-4 py-2.5 text-p3 dark:border-soot dark:bg-warm-gray intent:bg-manila-dark dark:intent:bg-soot"
               >
                 {tile.cta.label}
